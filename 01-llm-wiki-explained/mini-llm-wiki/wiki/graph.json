@@ -1,0 +1,510 @@
+{
+ "nodes": [
+  {
+   "id": "global-questions",
+   "type": "concept"
+  },
+  {
+   "id": "agent-memory",
+   "type": "concept"
+  },
+  {
+   "id": "knowledge-graph",
+   "type": "concept"
+  },
+  {
+   "id": "source-bias",
+   "type": "concept"
+  },
+  {
+   "id": "multi-hop-qa",
+   "type": "concept"
+  },
+  {
+   "id": "rag",
+   "type": "concept"
+  },
+  {
+   "id": "hallucination",
+   "type": "concept"
+  },
+  {
+   "id": "hierarchical-summary",
+   "type": "concept"
+  },
+  {
+   "id": "parametric-memory",
+   "type": "concept"
+  },
+  {
+   "id": "zettelkasten",
+   "type": "concept"
+  },
+  {
+   "id": "2024-raptor",
+   "type": "source"
+  },
+  {
+   "id": "2023-wikichat",
+   "type": "source"
+  },
+  {
+   "id": "2025-amem",
+   "type": "source"
+  },
+  {
+   "id": "2024-graphrag",
+   "type": "source"
+  },
+  {
+   "id": "2024-storm",
+   "type": "source"
+  },
+  {
+   "id": "2020-rag",
+   "type": "source"
+  },
+  {
+   "id": "2024-hipporag",
+   "type": "source"
+  },
+  {
+   "id": "2023-memgpt",
+   "type": "source"
+  },
+  {
+   "id": "hipporag",
+   "type": "entity"
+  },
+  {
+   "id": "a-mem",
+   "type": "entity"
+  },
+  {
+   "id": "memgpt",
+   "type": "entity"
+  },
+  {
+   "id": "wikipedia",
+   "type": "entity"
+  },
+  {
+   "id": "storm",
+   "type": "entity"
+  },
+  {
+   "id": "raptor",
+   "type": "entity"
+  },
+  {
+   "id": "wikichat",
+   "type": "entity"
+  },
+  {
+   "id": "graphrag",
+   "type": "entity"
+  },
+  {
+   "id": "structure-beats-chunks",
+   "type": "synthesis"
+  }
+ ],
+ "edges": [
+  {
+   "from": "global-questions",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "global-questions",
+   "to": "rag"
+  },
+  {
+   "from": "global-questions",
+   "to": "graphrag"
+  },
+  {
+   "from": "agent-memory",
+   "to": "a-mem"
+  },
+  {
+   "from": "agent-memory",
+   "to": "memgpt"
+  },
+  {
+   "from": "agent-memory",
+   "to": "2023-memgpt"
+  },
+  {
+   "from": "agent-memory",
+   "to": "2025-amem"
+  },
+  {
+   "from": "knowledge-graph",
+   "to": "hipporag"
+  },
+  {
+   "from": "knowledge-graph",
+   "to": "graphrag"
+  },
+  {
+   "from": "knowledge-graph",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "knowledge-graph",
+   "to": "2024-hipporag"
+  },
+  {
+   "from": "source-bias",
+   "to": "2024-storm"
+  },
+  {
+   "from": "source-bias",
+   "to": "storm"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "hierarchical-summary"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "raptor"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "2024-hipporag"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "hipporag"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "multi-hop-qa",
+   "to": "knowledge-graph"
+  },
+  {
+   "from": "rag",
+   "to": "wikipedia"
+  },
+  {
+   "from": "rag",
+   "to": "parametric-memory"
+  },
+  {
+   "from": "rag",
+   "to": "wikichat"
+  },
+  {
+   "from": "rag",
+   "to": "raptor"
+  },
+  {
+   "from": "rag",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "rag",
+   "to": "graphrag"
+  },
+  {
+   "from": "rag",
+   "to": "structure-beats-chunks"
+  },
+  {
+   "from": "rag",
+   "to": "2023-wikichat"
+  },
+  {
+   "from": "rag",
+   "to": "2020-rag"
+  },
+  {
+   "from": "rag",
+   "to": "global-questions"
+  },
+  {
+   "from": "rag",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "hallucination",
+   "to": "wikipedia"
+  },
+  {
+   "from": "hallucination",
+   "to": "wikichat"
+  },
+  {
+   "from": "hallucination",
+   "to": "2023-wikichat"
+  },
+  {
+   "from": "hierarchical-summary",
+   "to": "raptor"
+  },
+  {
+   "from": "hierarchical-summary",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "parametric-memory",
+   "to": "2020-rag"
+  },
+  {
+   "from": "parametric-memory",
+   "to": "rag"
+  },
+  {
+   "from": "zettelkasten",
+   "to": "a-mem"
+  },
+  {
+   "from": "zettelkasten",
+   "to": "2025-amem"
+  },
+  {
+   "from": "2024-raptor",
+   "to": "hierarchical-summary"
+  },
+  {
+   "from": "2024-raptor",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "2023-wikichat",
+   "to": "wikipedia"
+  },
+  {
+   "from": "2023-wikichat",
+   "to": "2023-wikichat"
+  },
+  {
+   "from": "2025-amem",
+   "to": "zettelkasten"
+  },
+  {
+   "from": "2025-amem",
+   "to": "2025-amem"
+  },
+  {
+   "from": "2024-graphrag",
+   "to": "knowledge-graph"
+  },
+  {
+   "from": "2024-graphrag",
+   "to": "global-questions"
+  },
+  {
+   "from": "2024-graphrag",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "2024-storm",
+   "to": "2024-storm"
+  },
+  {
+   "from": "2024-storm",
+   "to": "source-bias"
+  },
+  {
+   "from": "2020-rag",
+   "to": "2020-rag"
+  },
+  {
+   "from": "2020-rag",
+   "to": "wikipedia"
+  },
+  {
+   "from": "2020-rag",
+   "to": "rag"
+  },
+  {
+   "from": "2020-rag",
+   "to": "parametric-memory"
+  },
+  {
+   "from": "2024-hipporag",
+   "to": "knowledge-graph"
+  },
+  {
+   "from": "2024-hipporag",
+   "to": "2024-hipporag"
+  },
+  {
+   "from": "2023-memgpt",
+   "to": "2023-memgpt"
+  },
+  {
+   "from": "hipporag",
+   "to": "knowledge-graph"
+  },
+  {
+   "from": "hipporag",
+   "to": "multi-hop-qa"
+  },
+  {
+   "from": "hipporag",
+   "to": "2024-hipporag"
+  },
+  {
+   "from": "a-mem",
+   "to": "agent-memory"
+  },
+  {
+   "from": "a-mem",
+   "to": "zettelkasten"
+  },
+  {
+   "from": "a-mem",
+   "to": "2025-amem"
+  },
+  {
+   "from": "memgpt",
+   "to": "agent-memory"
+  },
+  {
+   "from": "memgpt",
+   "to": "parametric-memory"
+  },
+  {
+   "from": "memgpt",
+   "to": "2023-memgpt"
+  },
+  {
+   "from": "wikipedia",
+   "to": "wikichat"
+  },
+  {
+   "from": "wikipedia",
+   "to": "2024-storm"
+  },
+  {
+   "from": "wikipedia",
+   "to": "rag"
+  },
+  {
+   "from": "wikipedia",
+   "to": "2023-wikichat"
+  },
+  {
+   "from": "wikipedia",
+   "to": "storm"
+  },
+  {
+   "from": "wikipedia",
+   "to": "2020-rag"
+  },
+  {
+   "from": "storm",
+   "to": "2024-storm"
+  },
+  {
+   "from": "storm",
+   "to": "wikipedia"
+  },
+  {
+   "from": "storm",
+   "to": "source-bias"
+  },
+  {
+   "from": "raptor",
+   "to": "hierarchical-summary"
+  },
+  {
+   "from": "raptor",
+   "to": "multi-hop-qa"
+  },
+  {
+   "from": "raptor",
+   "to": "rag"
+  },
+  {
+   "from": "raptor",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "wikichat",
+   "to": "hallucination"
+  },
+  {
+   "from": "wikichat",
+   "to": "rag"
+  },
+  {
+   "from": "wikichat",
+   "to": "2023-wikichat"
+  },
+  {
+   "from": "graphrag",
+   "to": "knowledge-graph"
+  },
+  {
+   "from": "graphrag",
+   "to": "global-questions"
+  },
+  {
+   "from": "graphrag",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "graphrag",
+   "to": "rag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "hierarchical-summary"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "raptor"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "2024-hipporag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "hipporag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "2024-raptor"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "multi-hop-qa"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "global-questions"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "rag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "zettelkasten"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "2020-rag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "graphrag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "2024-graphrag"
+  },
+  {
+   "from": "structure-beats-chunks",
+   "to": "a-mem"
+  }
+ ]
+}
