@@ -47,7 +47,7 @@ action_types:
     rules:
       - "wo.state == 'open'"
       - "tech.on_shift"
-      - "not (wo.machine.name.startswith('Tunnel oven') and tech.skill != 'oven')"   # an oven needs an oven-certified tech
+      - "not (wo.machine.name.startswith('Tunnel oven') and tech.skill != 'oven')"
     edits: ["wo.tech_id = tech.tech_id"]
   close_work_order:
     params: {wo: WorkOrder}
