@@ -1,6 +1,6 @@
 # Ontology for AI Agents: A Deep Dive with Real Code
 
-Code for the video [Ontology for AI Agents: A Deep Dive with Real Code (RDF, SHACL, Palantir-Style, 2026 Paper)](https://www.youtube.com/watch?v=i1RVn0tcOUM).
+Code for the video [Ontology for AI Agents: A Deep Dive with Real Code (RDF, SHACL, Palantir-Style, 2026 Paper)](https://www.youtube.com/watch?v=bupiAnYlUIw).
 
 Three builds, from smallest to largest. Each folder has its saved output (`out_*.txt`), so you can compare your run with what the video shows.
 
