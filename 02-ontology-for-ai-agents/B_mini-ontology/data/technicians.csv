@@ -1,0 +1,4 @@
+tech_id,name,skill,on_shift
+T1,Ana Li,oven,true
+T2,Ben Ortiz,electrical,true
+T3,Chen Wei,oven,false

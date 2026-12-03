@@ -1,0 +1,22 @@
+1) Domain after inheritance (insurance -> insurance.pc -> insurance.pc.auto + acme overlay)
+   entities: ['acme_gold_policy', 'catastrophe_load', 'combined_ratio', 'earned_premium', 'expense_ratio', 'incurred_losses', 'loss_ratio', 'total_loss']
+   loss_ratio range: [60, 78]  combined_ratio range: [88, 97]
+
+2) Prompt context, Role > Domain > Interaction
+   budget 2000: used ~443 tokens, dropped nothing
+   budget 250: used ~250 tokens, dropped ['domain (partly)', 'interaction']
+
+3) Tool discovery for: auto claim total loss over my authority what next
+   0.733  auto_claim_triage
+   0.194  loss_ratio_report
+   0.000  life_lapse_forecast
+   quick_quote: blocked: quality 0.82 < 0.85
+
+4) Validate answer without ontology: {"terminology": 0.5, "metrics_in_range": 0.0, "workflow": 0.0, "compliance": 0.0}
+   - undefined term: claim_severity_index
+   - loss_ratio=82% outside [60, 78] -> flag, don't call it healthy
+   - combined_ratio=99% outside [88, 97] -> flag, don't call it healthy
+   - no such handoff: claims_manager -> underwriter
+   - regulation not in ontology: GDPR
+
+4) Validate answer with ontology: {"terminology": 1.0, "metrics_in_range": 1.0, "workflow": 1.0, "compliance": 1.0}

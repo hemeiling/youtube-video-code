@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/shop#> .
+
+ex:order1001 a ex:Order ; ex:total 59.90 .
+ex:order1002 a ex:Order ; ex:total 120.00 .
+
+ex:refundA a ex:Refund ; ex:refundOf ex:order1001 ; ex:amount 59.90 .
+ex:refundB a ex:Refund ; ex:refundOf ex:order1001 ; ex:amount 59.90 .

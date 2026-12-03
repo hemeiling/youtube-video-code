@@ -1,0 +1,63 @@
+# The ontology: what exists (objects), how it connects (links), and what may change it (actions).
+object_types:
+  Machine:
+    source: data/machines.csv
+    primary_key: machine_id
+    properties:
+      name: string
+      line: string
+      status: {enum: [running, maintenance, down]}
+      last_service: date
+  Technician:
+    source: data/technicians.csv
+    primary_key: tech_id
+    properties:
+      name: string
+      skill: {enum: [oven, electrical]}
+      on_shift: boolean
+  Part:
+    source: data/parts.csv
+    primary_key: part_id
+    properties:
+      name: string
+      stock: integer
+  Supplier:
+    source: data/suppliers.csv
+    primary_key: supplier_id
+    properties:
+      name: string
+      lead_time_days: integer
+  WorkOrder:
+    source: data/work_orders.csv
+    primary_key: wo_id
+    properties:
+      priority: {enum: [low, high, critical]}
+      state: {enum: [open, closed]}
+      opened: date
+
+link_types:
+  - {name: machine_parts,  from: Part,      via: machine_id,  to: Machine}
+  - {name: part_supplier,  from: Part,      via: supplier_id, to: Supplier}
+  - {name: wo_machine,     from: WorkOrder, via: machine_id,  to: Machine}
+  - {name: wo_technician,  from: WorkOrder, via: tech_id,     to: Technician}
+
+action_types:
+  assign_technician:
+    params: {wo: WorkOrder, tech: Technician}
+    rules:
+      - "wo.state == 'open'"
+      - "tech.on_shift"
+      - "not (wo.machine.name.startswith('Tunnel oven') and tech.skill != 'oven')"   # an oven needs an oven-certified tech
+    edits: ["wo.tech_id = tech.tech_id"]
+  close_work_order:
+    params: {wo: WorkOrder}
+    rules:
+      - "wo.state == 'open'"          # a work order can only be closed once
+      - "wo.tech_id != ''"
+    edits: ["wo.state = 'closed'", "wo.machine.status = 'running'"]
+  set_machine_status:
+    params: {machine: Machine, status: string}
+    rules:
+      - "status in ['running', 'maintenance', 'down']"
+      - "not (status == 'running' and any(w.state == 'open' for w in machine.work_orders))"
+    edits: ["machine.status = status"]

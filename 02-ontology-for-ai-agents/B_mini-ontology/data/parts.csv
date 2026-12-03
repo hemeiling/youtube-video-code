@@ -1,0 +1,5 @@
+part_id,name,stock,supplier_id,machine_id
+P1,Burner igniter,2,S1,M1
+P2,Burner igniter,0,S1,M2
+P3,Mixer gearbox,5,S2,M3
+P4,Sealing jaw set,1,S3,M4

@@ -1,0 +1,3 @@
+BLOCK  refundB: refund 59.90 on order1001 -> An order can be refunded at most once.
+BLOCK  refundC: refund 500.00 on order1002 -> Refund amount is larger than the order total.
+ALLOW  refundD: refund 40.00 on order1002

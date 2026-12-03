@@ -1,0 +1,14 @@
+@prefix ex:   <http://example.org/shop#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Classes: the things that exist
+ex:Order  a owl:Class ; rdfs:comment "A customer order." .
+ex:Refund a owl:Class ; rdfs:comment "Money returned for an order." .
+
+# Properties: how they relate
+ex:refundOf a owl:ObjectProperty ;
+    rdfs:domain ex:Refund ; rdfs:range ex:Order .
+ex:total  a owl:DatatypeProperty ; rdfs:domain ex:Order  ; rdfs:range xsd:decimal .
+ex:amount a owl:DatatypeProperty ; rdfs:domain ex:Refund ; rdfs:range xsd:decimal .

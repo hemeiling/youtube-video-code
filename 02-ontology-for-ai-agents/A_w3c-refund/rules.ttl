@@ -1,0 +1,27 @@
+@prefix ex: <http://example.org/shop#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Rule 1: an order can be refunded at most once
+ex:OrderShape a sh:NodeShape ;
+    sh:targetClass ex:Order ;
+    sh:property [
+        sh:path [ sh:inversePath ex:refundOf ] ;
+        sh:maxCount 1 ;
+        sh:message "An order can be refunded at most once." ;
+    ] .
+
+# Rule 2: a refund needs an amount, and it cannot exceed the order total
+ex:RefundShape a sh:NodeShape ;
+    sh:targetClass ex:Refund ;
+    sh:property [ sh:path ex:amount ; sh:minCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:sparql [
+        sh:message "Refund amount is larger than the order total." ;
+        sh:select """
+            PREFIX ex: <http://example.org/shop#>
+            SELECT $this WHERE {
+                $this ex:refundOf ?o ; ex:amount ?a .
+                ?o ex:total ?t .
+                FILTER (?a > ?t)
+            }""" ;
+    ] .

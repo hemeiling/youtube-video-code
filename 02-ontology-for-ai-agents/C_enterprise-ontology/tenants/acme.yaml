@@ -1,0 +1,8 @@
+# Tenant overlay: Acme Mutual tightens one range and adds its own term.
+domain:
+  verticals:
+    insurance.pc.auto:
+      entities:
+        acme_gold_policy: "Acme's premium auto product with new-car replacement."
+      metrics:
+        combined_ratio: {unit: "%", healthy: [88, 97]}

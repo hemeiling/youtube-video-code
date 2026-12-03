@@ -1,0 +1,4 @@
+wo_id,machine_id,tech_id,priority,state,opened
+W1,M2,T1,high,open,2026-11-20
+W2,M4,,critical,open,2026-11-28
+W3,M3,T2,low,closed,2026-10-01

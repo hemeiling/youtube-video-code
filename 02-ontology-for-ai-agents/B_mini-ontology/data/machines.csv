@@ -1,0 +1,5 @@
+machine_id,name,line,status,last_service
+M1,Tunnel oven A,Line 1,running,2026-10-02
+M2,Tunnel oven B,Line 1,maintenance,2026-11-20
+M3,Dough mixer,Line 2,running,2026-09-15
+M4,Packaging wrapper,Line 2,down,2026-08-30

@@ -1,0 +1,72 @@
+# Industry ontology: insurance. Three layers: roles, domain, interaction.
+# Thresholds and ranges are illustrative examples for this demo, not industry benchmarks.
+
+roles:
+  underwriter:
+    decision_patterns: [risk-averse, data-driven]
+    metrics_focus: [loss_ratio, quote_to_bind_rate, underwriting_cycle_time]
+    communication_style: technical
+    expertise_domains: [risk_selection, pricing]
+    approval_authority: [policies_up_to_250k]
+  claims_manager:
+    decision_patterns: [customer-centric, risk-averse]
+    metrics_focus: [claims_cycle_time, loss_ratio, reopen_rate]
+    communication_style: compliance-oriented
+    expertise_domains: [claims_handling, fraud_review]
+    approval_authority: [claims_up_to_50k]
+  cfo:
+    decision_patterns: [strategic, data-driven]
+    metrics_focus: [combined_ratio, expense_ratio, return_on_equity]
+    communication_style: executive
+    expertise_domains: [finance, reserving]
+    approval_authority: [reserve_changes, reinsurance_purchases]
+
+domain:
+  verticals:
+    insurance:
+      entities:
+        earned_premium: "Premium for the part of the policy period that has already passed."
+        incurred_losses: "Claims paid plus change in reserves for claims in the period."
+        loss_ratio: "incurred_losses / earned_premium"
+        expense_ratio: "underwriting_expenses / written_premium"
+        combined_ratio: "loss_ratio + expense_ratio; below 100% means an underwriting profit"
+      metrics:
+        combined_ratio: {unit: "%", healthy: [85, 100]}
+        loss_ratio: {unit: "%", healthy: [55, 75]}
+        expense_ratio: {unit: "%", healthy: [20, 32]}
+      governance:
+        frameworks: [NAIC model laws, state insurance department rules]
+        quality_threshold: 0.80
+    insurance.pc:            # property & casualty inherits everything above
+      entities:
+        catastrophe_load: "Expected catastrophe losses added to the rate."
+      metrics:
+        claims_cycle_time: {unit: days, healthy: [5, 30]}
+    insurance.pc.auto:
+      entities:
+        total_loss: "A vehicle whose repair cost exceeds its value threshold."
+      metrics:
+        loss_ratio: {unit: "%", healthy: [60, 78]}     # overrides the parent range
+        underwriting_cycle_time: {unit: days, healthy: [1, 5]}
+      governance:
+        quality_threshold: 0.85
+    insurance.life:
+      entities:
+        persistency: "Share of policies still in force after a period."
+        lapse_rate: "Share of policies that ended because premiums were not paid."
+      metrics:
+        persistency_13m: {unit: "%", healthy: [80, 95]}
+
+interaction:
+  handoffs:
+    - {from: claims_adjuster, to: claims_manager, trigger: claim_over_authority,
+       artifacts: [claim_file, damage_estimate, coverage_check], approval: true}
+    - {from: underwriter, to: cfo, trigger: policy_over_authority,
+       artifacts: [risk_summary, pricing_sheet], approval: true}
+    - {from: claims_manager, to: fraud_unit, trigger: fraud_score_high,
+       artifacts: [claim_file, fraud_signals], approval: false}
+  approval_chains:
+    large_claim: {steps: [claims_manager, cfo], timeout_hours: 48}
+  escalation:
+    claims_manager: cfo
+    underwriter: cfo

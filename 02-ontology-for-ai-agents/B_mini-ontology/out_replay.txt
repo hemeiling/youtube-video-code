@@ -1,0 +1,16 @@
+> search_around {"type": "Machine", "id": "M2", "path": "work_orders"}
+  [{"wo_id": "W1", "machine_id": "M2", "tech_id": "T1", "priority": "high", "state": "open", "opened": "2026-11-20"}]
+> propose_action {"action": "set_machine_status", "params": {"machine": "M2", "status": "running"}}
+  {"ok": false, "refused_by": "not (status == 'running' and any(w.state == 'open' for w in machine.work_orders))"}
+> propose_action {"action": "assign_technician", "params": {"wo": "W1", "tech": "T2"}}
+  {"ok": false, "refused_by": "not (wo.machine.name.startswith('Tunnel oven') and tech.skill != 'oven')"}
+> search_around {"type": "Machine", "id": "M2", "path": "parts.supplier"}
+  [{"supplier_id": "S1", "name": "Oven Parts Supply", "lead_time_days": "14"}]
+> propose_action {"action": "close_work_order", "params": {"wo": "W1"}}
+  {"ok": true, "edited": ["WorkOrder(W1).state", "Machine(M2).status"]}
+> propose_action {"action": "close_work_order", "params": {"wo": "W1"}}
+  {"ok": false, "refused_by": "wo.state == 'open'"}
+> propose_action {"action": "assign_technician", "params": {"wo": "W2", "tech": "T3"}}
+  {"ok": false, "refused_by": "tech.on_shift"}
+> propose_action {"action": "assign_technician", "params": {"wo": "W2", "tech": "T2"}}
+  {"ok": true, "edited": ["WorkOrder(W2).tech_id"]}
