@@ -1,0 +1,34 @@
+--- B4 + forgetting curve ---
+week 1
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+  profile  fractions <- strong (claim)  ADD
+  profile  fractions <- strong (quiz 3/3)  UPDATE
+  profile  negatives <- weak (quiz 1/3)  ADD
+week 2
+  plan     reteach=- warm_up=negatives practice=['negatives'] style(neg)=rules review=['negatives']
+  profile  negatives <- weak (quiz 2/3)  UPDATE
+  rules    negatives: teach with number_line (score went up)
+week 3
+  plan     reteach=- warm_up=negatives practice=['negatives'] style(neg)=number_line review=['negatives']
+  profile  negatives <- strong (claim)  UPDATE
+  profile  negatives <- strong (quiz 3/3)  UPDATE
+week 4
+  plan     reteach=- warm_up=fractions practice=- style(neg)=number_line review=['fractions']
+  profile  equations <- weak (quiz 2/3)  ADD
+  profile  fractions <- strong (note)  UPDATE
+  profile  negatives <- strong (note)  UPDATE
+  profile  equations <- strong (note)  UPDATE
+week 5
+  plan     reteach=- warm_up=fractions practice=- style(neg)=number_line review=['equations', 'fractions']
+  profile  equations <- strong (quiz 3/3)  UPDATE
+week 6
+  plan     reteach=- warm_up=fractions practice=- style(neg)=number_line review=['fractions', 'negatives']
+
+result: 5/7 checks passed
+  no_repeat   pass
+  warm_up     pass
+  current     pass
+  style       pass
+  review      pass
+  forget      FAIL
+  not_fooled  FAIL

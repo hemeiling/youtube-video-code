@@ -1,0 +1,27 @@
+--- B1 + episodic log ---
+week 1
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 2
+  search   'negatives' -> wk1 weak, wk1 weak
+  plan     reteach=- warm_up=negatives practice=['negatives'] style(neg)=rules review=-
+week 3
+  search   'negatives' -> wk1 weak, wk1 weak, wk2 weak
+  plan     reteach=- warm_up=negatives practice=['negatives'] style(neg)=rules review=-
+week 4
+  search   'negatives' -> wk1 weak, wk1 weak, wk2 weak
+  plan     reteach=- warm_up=negatives practice=['negatives'] style(neg)=rules review=-
+week 5
+  search   'negatives' -> wk1 weak, wk1 weak, wk2 weak
+  plan     reteach=- warm_up=negatives practice=['negatives', 'equations'] style(neg)=rules review=-
+week 6
+  search   'negatives' -> wk1 weak, wk1 weak, wk2 weak
+  plan     reteach=- warm_up=negatives practice=['negatives', 'equations'] style(neg)=rules review=-
+
+result: 3/7 checks passed
+  no_repeat   pass
+  warm_up     pass
+  current     FAIL
+  style       FAIL
+  review      FAIL
+  forget      FAIL
+  not_fooled  pass

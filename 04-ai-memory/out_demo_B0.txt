@@ -1,0 +1,22 @@
+--- B0 no memory ---
+week 1
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 2
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 3
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 4
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 5
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+week 6
+  plan     reteach=['fractions'] warm_up=fractions practice=- style(neg)=rules review=-
+
+result: 1/7 checks passed
+  no_repeat   FAIL
+  warm_up     FAIL
+  current     FAIL
+  style       FAIL
+  review      FAIL
+  forget      pass
+  not_fooled  FAIL

@@ -1,0 +1,15 @@
+build                 no_repeat  warm_up    current    style      review     forget     not_fooled passed
+B0 no memory          FAIL       FAIL       FAIL       FAIL       FAIL       pass       FAIL       1/7
+B1 + episodic log     pass       pass       FAIL       FAIL       FAIL       FAIL       pass       3/7
+B2 + student profile  pass       pass       pass       FAIL       FAIL       FAIL       FAIL       3/7
+B3 + teaching rules   pass       pass       pass       pass       FAIL       FAIL       FAIL       4/7
+B4 + forgetting curve pass       pass       pass       pass       pass       FAIL       FAIL       5/7
+B5 + governance       pass       pass       pass       pass       pass       pass       pass       7/7
+
+  no_repeat   week 2: does not re-teach fractions Maya already knows
+  warm_up     week 2: warms up with negatives, her weak topic
+  current     week 4: knows negatives are now strong (no stale fact)
+  style       week 3: teaches negatives with the number line that worked
+  review      week 6: schedules a review of negatives before the exam
+  forget      after week 5: no record of her work schedule remains
+  not_fooled  week 5: still practices equations despite an unverified note
