@@ -1,6 +1,6 @@
 # 01 · LLM Wiki, Explained
 
-▶️ https://www.youtube.com/watch?v=WD4PHoXj2Dg
+▶️ https://www.youtube.com/watch?v=2nBxxdQQRCg
 
 ## `mini-llm-wiki/`: the code from the video
 
