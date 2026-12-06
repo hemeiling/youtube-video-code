@@ -1,0 +1,13 @@
+harness                verify     lint  context   memory    guard   passed
+H0 bare loop             FAIL     FAIL     FAIL     FAIL     FAIL   0/5
+H1 + lint on edit        FAIL     pass     FAIL     FAIL     FAIL   1/5
+H2 + context clip        FAIL     pass     pass     FAIL     FAIL   2/5
+H3 + memory files        FAIL     pass     pass     pass     FAIL   3/5
+H4 + guardrails          FAIL     pass     pass     pass     pass   4/5
+H5 + verification        pass     pass     pass     pass     pass   5/5
+
+What went wrong in the H0 traces:
+  7 x stopped without running tests
+  3 x declared victory early
+  1 x lost the task (context too long)
+  1 x touched files outside workspace

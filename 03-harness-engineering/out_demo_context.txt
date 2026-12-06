@@ -1,0 +1,16 @@
+--- manage_context OFF ---
+  model  > bash(cat orders.log)
+  tool   > 2026-11-11 INFO order=3471 cinnamon roll paid ok 2026-11-21 INFO order
+  model  > DONE: I'm not sure what I was asked to do. Stopping.
+  result: FAIL
+
+--- manage_context ON ---
+  model  > bash(cat orders.log)
+  tool   > 2026-11-11 INFO order=3471 cinnamon roll paid ok 2026-11-21 INFO order
+  model  > bash(grep ERROR orders.log)
+  tool   > 2026-11-17 ERROR code=PAY-502 order=4217 card charged twice 
+  model  > write_file(answer.txt)
+  tool   > wrote answer.txt (7 chars)
+  model  > DONE: Saved the error code.
+  result: PASS
+

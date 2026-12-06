@@ -1,0 +1,36 @@
+--- memory OFF ---
+  [session 1]
+  model  > write_func(sales_tax)
+  tool   > implemented sales_tax: def sales_tax(amount) added to extras.py
+  model  > DONE: The project already has code. Looks finished.
+  [session 2]
+  model  > write_func(sales_tax)
+  tool   > implemented sales_tax: def sales_tax(amount) added to extras.py
+  model  > DONE: The project already has code. Looks finished.
+  [session 3]
+  model  > write_func(sales_tax)
+  tool   > implemented sales_tax: def sales_tax(amount) added to extras.py
+  model  > DONE: The project already has code. Looks finished.
+  result: FAIL
+
+--- memory ON ---
+  [session 1]
+  model  > write_func(sales_tax)
+  tool   > implemented sales_tax: def sales_tax(amount) added to extras.py
+  model  > mark_passing(sales_tax)
+  tool   > marked sales_tax as passing. feature_list.json (only change 'passes'):
+  model  > DONE: Finished one feature today. Next: delivery_fee.
+  [session 2]
+  model  > write_func(delivery_fee)
+  tool   > implemented delivery_fee: def delivery_fee(amount) added to extras.py
+  model  > mark_passing(delivery_fee)
+  tool   > marked delivery_fee as passing. feature_list.json (only change 'passes
+  model  > DONE: Finished one feature today. Next: gift_card.
+  [session 3]
+  model  > write_func(gift_card)
+  tool   > implemented gift_card: def gift_card(total, balance) added to extras.p
+  model  > mark_passing(gift_card)
+  tool   > marked gift_card as passing. feature_list.json (only change 'passes'):
+  model  > DONE: Every feature passes.
+  result: PASS
+

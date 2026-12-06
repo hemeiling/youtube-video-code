@@ -1,0 +1,14 @@
+--- lint OFF ---
+  model  > write_file(checkout.py)
+  tool   > wrote checkout.py (323 chars)
+  model  > DONE: Added tip().
+  result: FAIL
+
+--- lint ON ---
+  model  > write_file(checkout.py)
+  tool   > SyntaxError line 14: expected ':'. File NOT saved; fix and retry.
+  model  > write_file(checkout.py)
+  tool   > wrote checkout.py (324 chars)
+  model  > DONE: Added tip().
+  result: PASS
+
