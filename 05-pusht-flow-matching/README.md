@@ -67,7 +67,9 @@ Papers
 - Push-T task and diffusion for action generation: Chi et al., "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion", 2023. [arXiv:2303.04137](https://arxiv.org/abs/2303.04137) · [code](https://github.com/real-stanford/diffusion_policy)
 - Action chunking: Zhao et al., "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" (ACT / ALOHA), 2023. [arXiv:2304.13705](https://arxiv.org/abs/2304.13705) · [code](https://github.com/tonyzhaozh/act)
 - Flow matching for robot actions (the training rule used in `--kind flow`): Black et al., "π0: A Vision-Language-Action Flow Model for General Robot Control", 2024. [arXiv:2410.24164](https://arxiv.org/abs/2410.24164) · [code](https://github.com/Physical-Intelligence/openpi)
-- Robustness testing by perturbing the benchmark: "LIBERO-Plus", 2025. [arXiv:2510.13626](https://arxiv.org/abs/2510.13626) · [code](https://github.com/sylvestf/LIBERO-plus)
+- Robustness testing by perturbing the benchmark: Fei et al., "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models", 2025. [arXiv:2510.13626](https://arxiv.org/abs/2510.13626) · [code](https://github.com/sylvestf/LIBERO-plus)
 - Compounding errors in imitation learning: Ross, Gordon and Bagnell, "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning" (DAgger), 2010. [arXiv:1011.0686](https://arxiv.org/abs/1011.0686)
+
+Titles and authors were checked against the first page of each paper.
 
 The models here are small simplified versions (a plain MLP), not the architectures from these papers.
