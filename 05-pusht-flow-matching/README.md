@@ -1,6 +1,6 @@
 # Push-T on two CPU cores: one step vs chunking vs flow matching
 
-Code and raw results for the video "I Trained a Robot Policy on 2 CPU Cores" (link to be added when the video is published).
+Code and raw results for the video "Train a Robot Policy on 2 CPU Cores": https://www.youtube.com/watch?v=KiX0_dF_S10.
 
 Three small imitation-learning policies are trained on 206 public human demonstrations of the Push-T task and tested in the `gym-pusht` simulator. No GPU is needed.
 
